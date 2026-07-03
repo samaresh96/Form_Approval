@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO" monitorInterval="30">
+	<Properties>
+		<Property name="basePath">/opt/logs/formapprovalApi</Property>
+	</Properties>
+
+	<Appenders>
+		<RollingFile name="fileLogger"
+			fileName="${basePath}/FormApprovalRouting_API.log"
+			filePattern="${basePath}/FormApprovalRoutingAPI_%d{yyyy-MM-dd}.log">
+			<PatternLayout>
+				<pattern>%d{ISO8601} %5p [%60c] : %M - %m%n
+				</pattern>
+			</PatternLayout>
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1"
+					modulate="true" />
+			</Policies>
+		</RollingFile>
+
+		<Console name="console" target="SYSTEM_OUT">
+			<PatternLayout pattern="%d{ISO8601} %5p [%60c] - %m%n" />
+		</Console>
+	</Appenders>
+
+	<Loggers>
+		<Logger name="com.form" level="INFO" additivity="true">
+			<appender-ref ref="fileLogger" level="INFO" />
+		</Logger>
+		
+		<Logger name="com.form" level="DEBUG" additivity="true">
+			<appender-ref ref="fileLogger" level="DEBUG" />
+		</Logger>
+
+		<Root level="INFO" additivity="false">
+			<appender-ref ref="console" />
+		</Root>
+	</Loggers>
+</Configuration>
